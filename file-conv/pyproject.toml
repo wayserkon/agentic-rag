@@ -1,7 +1,9 @@
 [project]
 name = "file-conv"
 version = "0.1.0"
-description = "Add your description here"
+description = "Document to Markdown conversion service for agentic-rag"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "watchdog>=6.0.0",
+]

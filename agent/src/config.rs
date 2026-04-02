@@ -6,8 +6,6 @@ pub struct Config {
     pub llm_model: String,
     pub bocha_api_key: String,
     pub max_iterations: usize,
-    #[allow(dead_code)]
-    pub tool_timeout_ms: u64,
 }
 
 impl Config {
@@ -24,10 +22,6 @@ impl Config {
                 .ok()
                 .and_then(|s| s.parse().ok())
                 .unwrap_or(15),
-            tool_timeout_ms: std::env::var("TOOL_TIMEOUT_MS")
-                .ok()
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(30000),
         })
     }
 }

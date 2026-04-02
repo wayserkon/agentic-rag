@@ -266,11 +266,17 @@ impl Tool for PythonTool {
 // ── Web Search Tool ───────────────────────────────────────────────
 
 pub fn web_search_tool(api_key: Arc<String>) -> Box<dyn Tool> {
-    Box::new(WebSearchTool { api_key })
+    let client = reqwest::Client::builder()
+        .connect_timeout(std::time::Duration::from_secs(10))
+        .timeout(std::time::Duration::from_secs(30))
+        .build()
+        .expect("failed to build reqwest client");
+    Box::new(WebSearchTool { api_key, client })
 }
 
 struct WebSearchTool {
     api_key: Arc<String>,
+    client: reqwest::Client,
 }
 
 impl Tool for WebSearchTool {
@@ -297,13 +303,13 @@ impl Tool for WebSearchTool {
         params: serde_json::Value,
     ) -> Pin<Box<dyn Future<Output = String> + Send + '_>> {
         let api_key = Arc::clone(&self.api_key);
+        let client = self.client.clone();
         Box::pin(async move {
             let query = match params["query"].as_str() {
                 Some(q) => q,
                 None => return "Error: 'query' parameter is required".into(),
             };
 
-            let client = reqwest::Client::new();
             let resp = match client
                 .post("https://api.bocha.cn/v1/web-search")
                 .header("Authorization", format!("Bearer {api_key}"))

@@ -1,5 +1,12 @@
 target
-test
+test*
+test-dir/
 .idea
 .env
 .claude
+*.pyc
+__pycache__
+.venv
+data/
+models/
+*.egg-info

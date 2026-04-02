@@ -107,8 +107,8 @@ impl ReactAgent {
             "You have reached the maximum number of reasoning steps. Based on all the information you have gathered so far, please provide your best answer to the original question now. Do not call any more tools.",
         ));
 
-        let summary_msg = self.llm.chat_completion(messages, None).await?;
-        let text = summary_msg.content.clone().unwrap_or_default();
+        let mut summary_msg = self.llm.chat_completion(messages, None).await?;
+        let text = summary_msg.content.take().unwrap_or_default();
         messages.push(summary_msg);
         Ok(text)
     }

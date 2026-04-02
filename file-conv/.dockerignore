@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+static/
+tests/
+.claude/
+.git/
