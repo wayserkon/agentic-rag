@@ -82,13 +82,26 @@ def scan_existing(input_dir: Path, output_dir: Path) -> None:
     logger.info("Initial scan complete: converted %d file(s)", count)
 
 
-def start_watcher(input_dir: Path, output_dir: Path, debounce_seconds: float = 2.0) -> None:
-    """Start the file system watcher (blocking call)."""
+def create_watcher(
+    input_dir: Path,
+    output_dir: Path,
+    debounce_seconds: float = 2.0,
+) -> Observer:
+    """Create and start a file system watcher (non-blocking).
+
+    Returns the Observer instance so the caller can manage its lifecycle.
+    """
     handler = ConversionHandler(output_dir, debounce_seconds)
     observer = Observer()
     observer.schedule(handler, str(input_dir), recursive=False)
     observer.start()
     logger.info("Watching %s for changes...", input_dir)
+    return observer
+
+
+def start_watcher(input_dir: Path, output_dir: Path, debounce_seconds: float = 2.0) -> None:
+    """Start the file system watcher (blocking call)."""
+    observer = create_watcher(input_dir, output_dir, debounce_seconds)
     try:
         while True:
             time.sleep(1)

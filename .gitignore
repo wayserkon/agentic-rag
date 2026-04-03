@@ -10,3 +10,7 @@ __pycache__
 data/
 models/
 *.egg-info
+node_modules/
+web/dist/
+web/.vite/
+.ruff_cache/
